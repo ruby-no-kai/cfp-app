@@ -27,7 +27,7 @@
       %p= mail_to(@speaker.email)
     .program-session-item
       %h3.control-label Bio
-      %p= @speaker.bio
+      %p= markdown @speaker.bio
     - if current_event.speaker_demographics?
       .program-session-item
         %h3.control-label First time speaker?
