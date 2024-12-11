@@ -116,13 +116,13 @@ class ProposalsController < ApplicationController
   private
 
   def proposal_params
-    params.require(:proposal).permit(:title, {tags: []}, :session_format_id, :track_id, :abstract, :details, :pitch, custom_fields: @event.custom_fields,
+    params.require(:proposal).permit(:title, {tags: []}, :session_format_id, :track_id, :abstract, :details, :pitch, :spoken_language, {custom_fields: @event.custom_fields},
                                      comments_attributes: [:body, :proposal_id, :user_id],
                                      speakers_attributes: [:bio, :id, *(Speaker::DEMOGRAPHIC_ATTRIBUTES if @event.speaker_demographics?)])
   end
 
   def preview_params
-    params.fetch(:proposal, {}).permit(:title, {tags: []}, :session_format_id, :track_id, :abstract, :details, :pitch, custom_fields: @event.custom_fields)
+    params.fetch(:proposal, {}).permit(:title, {tags: []}, :session_format_id, :track_id, :abstract, :details, :pitch, :spoken_language, custom_fields: @event.custom_fields)
   end
 
   # The previewed proposal is never saved, so its speakers are looked up here instead of through
