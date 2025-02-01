@@ -118,6 +118,14 @@ Rails.application.routes.draw do
       resources :session_formats, except: :show
       resources :tracks, except: [:show]
     end
+
+    resource 'rubykaigi', controller: 'rubykaigi', only: [] do
+      collection do
+        get :speakers
+        get :presentations
+        get :schedule
+      end
+    end
   end
   resources :events, only: [:index]
 
