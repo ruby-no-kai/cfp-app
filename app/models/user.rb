@@ -279,7 +279,7 @@ end
 #  name              :string
 #  email             :string           default(""), not null
 #  bio               :text
-#  admin             :boolean          default(FALSE)
+#  admin             :boolean          default("false")
 #  provider          :string
 #  uid               :string
 #  password_digest   :string           default(""), not null

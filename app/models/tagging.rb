@@ -22,7 +22,7 @@ end
 #  id          :integer          not null, primary key
 #  proposal_id :integer
 #  tag         :string
-#  internal    :boolean          default(FALSE)
+#  internal    :boolean          default("false")
 #  created_at  :datetime
 #  updated_at  :datetime
 #

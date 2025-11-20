@@ -222,27 +222,27 @@ end
 # Table name: events
 #
 #  id                          :integer          not null, primary key
-#  archived                    :boolean          default(FALSE)
-#  blind_review                :boolean          default(FALSE), not null
-#  closes_at                   :datetime
-#  contact_email               :string
-#  created_at                  :datetime
-#  custom_fields               :text
-#  end_date                    :datetime
-#  guidelines                  :text
-#  info                        :text
 #  name                        :string
+#  slug                        :string
+#  url                         :string
+#  contact_email               :string
+#  state                       :string           default("draft")
+#  archived                    :boolean          default("false")
 #  opens_at                    :datetime
+#  closes_at                   :datetime
+#  start_date                  :datetime
+#  end_date                    :datetime
+#  info                        :text
+#  guidelines                  :text
+#  settings                    :text
 #  proposal_tags               :text
 #  review_tags                 :text
-#  settings                    :text
-#  slug                        :string
-#  speaker_demographics        :boolean          default(FALSE), not null
+#  custom_fields               :text
 #  speaker_notification_emails :text
-#  start_date                  :datetime
-#  state                       :string           default("draft")
+#  created_at                  :datetime
 #  updated_at                  :datetime
-#  url                         :string
+#  blind_review                :boolean          default("false"), not null
+#  speaker_demographics        :boolean          default("false"), not null
 #
 # Indexes
 #
