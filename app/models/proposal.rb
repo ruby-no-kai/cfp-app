@@ -352,6 +352,7 @@ end
 #  created_at            :datetime
 #  updated_at            :datetime
 #  average_rating        :float
+#  spoken_language       :string
 #
 # Indexes
 #

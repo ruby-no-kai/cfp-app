@@ -19,7 +19,7 @@ end
 #  name        :string
 #  description :string
 #  duration    :integer
-#  public      :boolean          default(TRUE)
+#  public      :boolean          default("true")
 #  created_at  :datetime         not null
 #  updated_at  :datetime         not null
 #
