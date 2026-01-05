@@ -47,6 +47,8 @@ gem 'pundit'
 gem 'redcarpet', '~> 3.6'
 gem 'simple_form'
 
+gem 'redis'
+
 gem 'diffy'
 gem 'paper_trail'
 

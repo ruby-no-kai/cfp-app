@@ -414,6 +414,10 @@ GEM
       rbs (>= 4.0.0)
       tsort
     redcarpet (3.6.1)
+    redis (6.0.0)
+      redis-client (= 0.30.1)
+    redis-client (0.30.1)
+      connection_pool
     regexp_parser (2.13.4)
     reline (0.8.0)
       io-console (~> 0.9)
@@ -537,6 +541,7 @@ DEPENDENCIES
   rack-timeout (~> 0.7)
   rails (~> 8.1.4)
   redcarpet (~> 3.6)
+  redis
   rspec
   rspec-rails
   selenium-webdriver
