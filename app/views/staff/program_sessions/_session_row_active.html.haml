@@ -5,6 +5,7 @@
   %td= program_session.session_format_name
   - if tracks_enabled?
     %td= program_session.track_name
+  %td= program_session.spoken_language
   %td= program_session.scheduled? ? program_session.scheduled_for : 'No'
   %td= program_session.state_label
   %td
