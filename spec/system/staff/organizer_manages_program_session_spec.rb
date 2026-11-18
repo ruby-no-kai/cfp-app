@@ -13,6 +13,15 @@ feature "Organizers can manage program sessions", type: :system do
     login_as(organizer_user)
   end
 
+  scenario "renders the index table with the same number of cells in every header and body row" do
+    visit event_staff_program_sessions_path(event)
+
+    header_counts = page.all('#program-sessions thead tr').map { |tr| tr.all('th', visible: :all).size }
+    body_count = page.first('#program-sessions tbody tr').all('td', visible: :all).size
+
+    expect(header_counts.uniq).to eq([body_count])
+  end
+
   context "filtering the index by track" do
     let!(:other_track) { create(:track, event: event, name: "Hardware") }
     let!(:other_session) { create(:program_session_with_proposal, event: event, session_format: session_format, track: other_track) }
