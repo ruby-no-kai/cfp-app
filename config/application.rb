@@ -18,6 +18,8 @@ require_relative 'website_flag'
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
 
+require_relative '../lib/ruby_kaigi'
+
 module CfpApp
   class Application < Rails::Application
     # The beta website feature lives in engines/cfp_website and is opt-in
