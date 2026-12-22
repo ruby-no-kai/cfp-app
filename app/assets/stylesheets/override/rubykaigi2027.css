@@ -1,0 +1,141 @@
+/* RubyKaigi 2027 (Miyazaki) theme.
+   Colors, fonts and shapes come from the RubyKaigi 2027 Graphics Kit. */
+
+:root {
+  --rk-red: #FF4F27;
+  --rk-blue: #004DE8;
+  --rk-ivory: #FBF5E7;
+
+  --rk-font-body: "Radio Canada", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --rk-font-heading: "Changa", "Radio Canada", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* White on --rk-red is only 3.2:1, so anything on it is set in black */
+  --brand-primary: var(--rk-red);
+  --navbar-border: rgba(0, 0, 0, .3);
+
+  --btn-primary-border: #0041c4;
+  --btn-primary-active-bg: #0041c4;
+  --btn-primary-active-border: #0036a3;
+}
+
+/* Light theme only; the dark palette in css-colors.css stays as is */
+:root:not([data-bs-theme="dark"]) {
+  --link-color: var(--rk-blue);
+  --link-hover-color: #0036a3;
+  --brand-primary-text: var(--ruby-central-red);
+
+  /* Ivory pages for speakers; staff and admin screens keep the white background */
+  body:not([id^="staff_"], [id^="admin_"]) {
+    /* Not --bs-body-bg: form controls and tables use it and should stay white */
+    background-color: var(--rk-ivory);
+    --surface-bg: var(--white);
+    --hr-color: #e5dcc6;
+    --gray-lighter: #e5dcc6;
+  }
+}
+
+/* Typography */
+body {
+  font-family: var(--rk-font-body);
+}
+
+h1, h2, h3,
+.navbar-brand {
+  font-family: var(--rk-font-heading);
+  font-weight: 700;
+}
+
+/* Navbar */
+.navbar-default {
+  /* Cut-paper strip along the bottom edge, dropped when a subnav sits right below */
+  &:not(:has(+ .fixed-top))::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: url("rubykaigi2027/strip.svg") repeat-x 0 0 / 480px 8px;
+    pointer-events: none;
+  }
+
+  .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 0;
+    padding-bottom: 0;
+    font-size: 20px;
+
+    &,
+    &:hover,
+    &:focus {
+      color: var(--black);
+    }
+
+    &::before {
+      content: "";
+      width: 34px;
+      height: 26px;
+      background: url("rubykaigi2027/mark.svg") no-repeat center / contain;
+    }
+
+    &::after {
+      content: "";
+      width: 53px;
+      height: 36px;
+      background: url("rubykaigi2027/motif.svg") no-repeat center / contain;
+    }
+
+    /* Keep the brand and the toggler on one line on phones */
+    @media (max-width: 575.98px) {
+      margin-right: 0;
+      padding-left: 0;
+      padding-right: 0;
+
+      &::after {
+        display: none;
+      }
+    }
+  }
+
+  .navbar-nav .nav-link {
+    color: var(--black);
+
+    &:hover,
+    &:focus {
+      color: var(--black);
+      background-color: rgba(0, 0, 0, .12);
+    }
+  }
+
+  .navbar-nav .nav-item.active .nav-link,
+  .navbar-nav .nav-item .nav-link.active {
+    color: var(--white);
+    background-color: var(--black);
+  }
+
+  .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23000' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  }
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--rk-blue);
+
+  &:hover,
+  &:focus,
+  &:active,
+  &.active {
+    background-color: var(--btn-primary-active-bg);
+  }
+}
+
+/* Other surfaces painted with --brand-primary */
+.tooltip-inner,
+.list-group-item.active,
+.pagination > .active > a,
+.pagination > .active > span {
+  color: var(--black);
+}
