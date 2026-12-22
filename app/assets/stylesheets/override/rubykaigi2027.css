@@ -3,27 +3,12 @@
 
 :root {
   --rk-red: #FF4F27;
-  --rk-blue: #004DE8;
   --rk-ivory: #FBF5E7;
-
-  --rk-font-body: "Radio Canada", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --rk-font-heading: "Changa", "Radio Canada", "Helvetica Neue", Helvetica, Arial, sans-serif;
-
-  /* White on --rk-red is only 3.2:1, so anything on it is set in black */
-  --brand-primary: var(--rk-red);
-  --navbar-border: rgba(0, 0, 0, .3);
-
-  --btn-primary-border: #0041c4;
-  --btn-primary-active-bg: #0041c4;
-  --btn-primary-active-border: #0036a3;
+  --rk-font-heading: "Changa", "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 /* Light theme only; the dark palette in css-colors.css stays as is */
 :root:not([data-bs-theme="dark"]) {
-  --link-color: var(--rk-blue);
-  --link-hover-color: #0036a3;
-  --brand-primary-text: var(--ruby-central-red);
-
   /* Ivory pages for speakers; staff and admin screens keep the white background */
   body:not([id^="staff_"], [id^="admin_"]) {
     /* Not --bs-body-bg: form controls and tables use it and should stay white */
@@ -35,10 +20,6 @@
 }
 
 /* Typography */
-body {
-  font-family: var(--rk-font-body);
-}
-
 h1, h2, h3,
 .navbar-brand {
   font-family: var(--rk-font-heading);
@@ -47,6 +28,10 @@ h1, h2, h3,
 
 /* Navbar */
 .navbar-default {
+  /* White on this red is only 3.2:1, so the navbar is set in black */
+  --navbar-border: rgba(0, 0, 0, .3);
+  background-color: var(--rk-red);
+
   /* Cut-paper strip along the bottom edge, dropped when a subnav sits right below */
   &:not(:has(+ .fixed-top))::after {
     content: "";
@@ -118,24 +103,4 @@ h1, h2, h3,
   .navbar-toggler-icon {
     background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23000' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
   }
-}
-
-/* Buttons */
-.btn-primary {
-  background-color: var(--rk-blue);
-
-  &:hover,
-  &:focus,
-  &:active,
-  &.active {
-    background-color: var(--btn-primary-active-bg);
-  }
-}
-
-/* Other surfaces painted with --brand-primary */
-.tooltip-inner,
-.list-group-item.active,
-.pagination > .active > a,
-.pagination > .active > span {
-  color: var(--black);
 }

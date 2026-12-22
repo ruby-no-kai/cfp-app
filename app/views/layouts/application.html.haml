@@ -16,9 +16,8 @@
       })();
 
     = stylesheet_link_tag 'application', media: 'all'
-    %link{rel: 'preconnect', href: 'https://fonts.googleapis.com'}
-    %link{rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: ''}
-    = stylesheet_link_tag "https://fonts.googleapis.com/css2?family=Changa:wght@500;700&family=Radio+Canada:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    = stylesheet_link_tag "//fonts.googleapis.com/css?family=Open+Sans:400italic,600italic,400,600"
+    = stylesheet_link_tag "//fonts.googleapis.com/css2?family=Changa:wght@700&display=swap"
 
     = javascript_include_tag 'application', 'data-turbo-track': 'reload', type: 'module'
     = render_extensions(:head)
