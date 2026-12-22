@@ -33,3 +33,5 @@
 @import "./modules/widgets.css";
 @import "./modules/code.css";
 
+/* Override for RubyKaigi 2027 (keep last) */
+@import "./override/rubykaigi2027.css";
